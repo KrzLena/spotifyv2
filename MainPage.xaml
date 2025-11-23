@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="YourAppNamespace.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#131128"
+    Title="Music">
+
+    <Grid RowDefinitions="Auto,*,Auto" ColumnDefinitions="*">
+        <Grid Padding="12" BackgroundColor="#5A5BCB" Row="0">
+            <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                <Frame HasShadow="False" BackgroundColor="#7F7FD6" CornerRadius="26" Padding="8" VerticalOptions="Center" HeightRequest="48">
+                    <Grid>
+                        <Entry x:Name="SearchEntry"
+                               Placeholder="Szukaj utworu..."
+                               TextChanged="SearchEntry_TextChanged"
+                               BackgroundColor="Transparent"
+                               PlaceholderColor="#F0F0F6"
+                               TextColor="White"
+                               FontSize="16"
+                               ClearButtonVisibility="WhileEditing"/>
+                    </Grid>
+                </Frame>
+
+                <Button Text="🔍"
+                        BackgroundColor="Transparent"
+                        FontSize="22"
+                        Clicked="SearchButton_Clicked"
+                        Margin="10,0,0,0"
+                        VerticalOptions="Center"
+                        Grid.Column="1"/>
+            </Grid>
+        </Grid>
+
+        <CollectionView
+            x:Name="TracksCollectionView"
+            ItemsSource="{Binding FilteredTracks}"
+            SelectionMode="Single"
+            SelectionChanged="TracksCollectionView_SelectionChanged"
+            Row="1"
+            Margin="12,16,12,16"
+            BackgroundColor="Transparent">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="2" VerticalItemSpacing="18" HorizontalItemSpacing="18" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*">
+                        <Frame Padding="0" CornerRadius="18" HasShadow="False" BackgroundColor="Transparent">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="160"/>
+                                </Grid.RowDefinitions>
+
+                                <Frame Margin="0" CornerRadius="16" HeightRequest="160" WidthRequest="160" HorizontalOptions="Center" VerticalOptions="Center" BackgroundColor="#C6C1F5" HasShadow="False">
+                                    <Grid>
+                                        <BoxView CornerRadius="12" BackgroundColor="#A890F0"/>
+                                        <Label Text="{Binding Title}" VerticalOptions="End" HorizontalOptions="Start" Margin="8" FontSize="12" TextColor="#231E3F" FontAttributes="Bold"/>
+                                    </Grid>
+                                </Frame>
+                            </Grid>
+                        </Frame>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Grid Row="2" BackgroundColor="#7F7FD6" Padding="12">
+            <StackLayout Orientation="Vertical" Spacing="6">
+                <Label x:Name="NowPlayingLabel" Text="Brak odtwarzania" FontSize="18" TextColor="White" Margin="4,0"/>
+                <Grid ColumnDefinitions="Auto,*,Auto" VerticalOptions="Center">
+                    <Label Text=" " Grid.Column="0" VerticalOptions="Center"/>
+                    <Slider x:Name="PositionSlider"
+                            Grid.Column="1"
+                            Minimum="0"
+                            Maximum="1"
+                            ValueChanged="PositionSlider_ValueChanged"/>
+                    <Label x:Name="DurationLabel" Text="00:00" Grid.Column="2" VerticalOptions="Center" TextColor="White" Margin="8,0,0,0"/>
+                </Grid>
+
+                <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,Auto" Padding="6" HorizontalOptions="FillAndExpand">
+                    <Button Text="🔖" Clicked="BookmarkButton_Clicked" FontSize="22"/>
+                    <Button Text="◀" Clicked="PrevButton_Clicked" HorizontalOptions="Center" Margin="8,0" FontSize="22"/>
+                    <Button x:Name="PlayPauseButton" Text="▶" Clicked="PlayPauseButton_Clicked" HorizontalOptions="Center" Margin="8,0" FontSize="22"/>
+                    <Button Text="▶▶" Clicked="NextButton_Clicked" HorizontalOptions="Center" Margin="8,0" FontSize="22"/>
+                    <Button Text="+" Clicked="AddButton_Clicked" HorizontalOptions="End" Margin="8,0" FontSize="22"/>
+                </Grid>
+            </StackLayout>
+        </Grid>
+
+        <MediaElement x:Name="mediaElement"
+                      AutoPlay="False"
+                      ShowsPlaybackControls="False"
+                      IsVisible="False"
+                      MediaEnded="MediaElement_MediaEnded"/>
+    </Grid>
+</ContentPage>
